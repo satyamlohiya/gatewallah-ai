@@ -1,0 +1,32 @@
+# <emoji> <type>: <description>
+# |<---- Use 50 chars max --->|
+
+# Body (optional)
+# |<---- Use 72 chars max per line ---->|
+
+# Footer (optional)
+# Closes #123
+# Related: #456, #789
+
+# ===== Emoji Reference =====
+# 🔥 feat     - New feature
+# 🐛 bug      - Bug fix
+# ⚡ perf     - Performance
+# 🧹 chore    - Maintenance
+# 📚 docs     - Documentation
+# ♻️  refactor - Refactoring
+# 🚨 hotfix   - Critical fix
+# ✅ test     - Tests
+# 🔧 config   - Configuration
+# 🗑️  remove   - Remove code
+# 🚀 deploy   - Deployment
+# 💄 style    - Formatting
+# 🎨 improve  - Structure/format
+# 🔒 security - Security fix
+# ⬆️  upgrade  - Upgrade deps
+# ⬇️  downgrade- Downgrade deps
+# 📦 package  - Package changes
+# 🐳 docker   - Docker changes
+# 🔀 merge    - Merge branches
+# ⏪ revert   - Revert changes
+# 🚧 wip      - Work in progress

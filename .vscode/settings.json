@@ -1,0 +1,59 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+
+  "ruff.enable": true,
+  "ruff.fixAll": true,
+  "ruff.organizeImports": true,
+  "ruff.lint.args": ["--config", "${workspaceFolder}/pyproject.toml"],
+
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.extraPaths": ["${workspaceFolder}/src"],
+
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    ".pytest_cache": true,
+    ".ruff_cache": true,
+    "storage/uploads/*": true,
+    "storage/processed/*": true,
+    "storage/chromadb/*": true
+  },
+
+  "files.associations": {
+    ".env": "dotenv",
+    ".env.example": "dotenv"
+  },
+
+  "editor.rulers": [100],
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.env.windows": {
+    "PYTHONPATH": "${workspaceFolder}/src"
+  },
+
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "docker-compose.yml": "docker-compose.dev.yml, docker-compose.prod.yml, docker-compose.override.yml, Dockerfile, .dockerignore",
+    ".env": ".env.local, .env.development, .env.production, .env.test, .env.example, .env.development.local, .env.production.local, .env.test.local",
+    ".gitignore": ".gitattributes, .gitmodules, .gitmoji.json, .mailmap",
+    "README.md": "CHANGELOG.md, CONTRIBUTING.md, LICENSE, SECURITY.md",
+    "AGENTS.md": "CLAUDE.md, GEMINI.md",
+    ".prettierrc": ".prettierignore, .editorconfig",
+    "commitlint.config.js": ".commitlintrc*, .husky",
+    "pyproject.toml": "poetry.lock, uv.lock, .python-version, setup.py, setup.cfg, requirements*.txt, MANIFEST.in",
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, .npmrc, .nvmrc"
+  }
+}

@@ -1,0 +1,85 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info
+.eggs
+*.egg
+.installed.cfg
+pip-log.txt
+
+# Virtual environments
+.venv
+venv
+ENV
+env
+
+# uv
+.uv
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache
+.coverage
+htmlcov
+.tox
+.nox
+
+# Build
+build
+dist
+*.manifest
+*.spec
+
+# Documentation
+docs/_build
+*.md
+!README.md
+
+# Local storage (mount as volume instead)
+storage/uploads/*
+storage/processed/*
+storage/chromadb/*
+!storage/uploads/.gitkeep
+!storage/processed/.gitkeep
+!storage/chromadb/.gitkeep
+
+# Environment files (use env_file in compose)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.docker
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+
+# Misc
+*.bak
+*.tmp
+*.temp

@@ -1,0 +1,159 @@
+version: "3.8"
+
+services:
+  # FastAPI Application
+  api:
+    build:
+      context: .
+      target: development
+    container_name: gatewallah-ai-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./storage:/app/storage
+    environment:
+      - PYTHONPATH=/app/src
+      - DEBUG=true
+      - REDIS_URL=redis://redis:6379/0
+      - MONGODB_URL=mongodb://mongodb:27017
+      - MONGODB_DB=gatewallah_ai
+      - CHROMA_PERSIST_DIR=/app/storage/chromadb
+      - UPLOAD_DIR=/app/storage/uploads
+      - PROCESSED_DIR=/app/storage/processed
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - mongodb
+    networks:
+      - gatewallah-network
+    restart: unless-stopped
+
+  # Celery Worker
+  celery-worker:
+    build:
+      context: .
+      target: development
+    container_name: gatewallah-ai-worker
+    command: celery -A src.workers.celery_app worker -l info -Q documents,embeddings,questions
+    volumes:
+      - .:/app
+      - ./storage:/app/storage
+    environment:
+      - PYTHONPATH=/app/src
+      - REDIS_URL=redis://redis:6379/0
+      - MONGODB_URL=mongodb://mongodb:27017
+      - MONGODB_DB=gatewallah_ai
+      - CHROMA_PERSIST_DIR=/app/storage/chromadb
+      - UPLOAD_DIR=/app/storage/uploads
+      - PROCESSED_DIR=/app/storage/processed
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - mongodb
+    networks:
+      - gatewallah-network
+    restart: unless-stopped
+
+  # Celery Beat (Scheduler) - Optional
+  celery-beat:
+    build:
+      context: .
+      target: development
+    container_name: gatewallah-ai-beat
+    command: celery -A src.workers.celery_app beat -l info
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app/src
+      - REDIS_URL=redis://redis:6379/0
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    networks:
+      - gatewallah-network
+    restart: unless-stopped
+    profiles:
+      - scheduler
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: gatewallah-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - gatewallah-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MongoDB
+  mongodb:
+    image: mongo:7
+    container_name: gatewallah-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=gatewallah_ai
+    networks:
+      - gatewallah-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Mongo Express (Database UI) - Optional
+  mongo-express:
+    image: mongo-express:latest
+    container_name: gatewallah-mongo-express
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongodb
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=admin123
+    depends_on:
+      - mongodb
+    networks:
+      - gatewallah-network
+    restart: unless-stopped
+    profiles:
+      - tools
+
+  # Redis Commander (Redis UI) - Optional
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: gatewallah-redis-commander
+    ports:
+      - "8082:8081"
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    depends_on:
+      - redis
+    networks:
+      - gatewallah-network
+    restart: unless-stopped
+    profiles:
+      - tools
+
+networks:
+  gatewallah-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+  mongodb-data:

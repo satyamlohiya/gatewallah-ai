@@ -1,0 +1,167 @@
+{
+  "$schema": "https://gitmoji.dev/api/gitmojis/schema",
+  "gitmojis": [
+    {
+      "emoji": "🔥",
+      "code": ":fire:",
+      "description": "New feature",
+      "name": "feat"
+    },
+    {
+      "emoji": "🐛",
+      "code": ":bug:",
+      "description": "Bug fix",
+      "name": "bug"
+    },
+    {
+      "emoji": "⚡",
+      "code": ":zap:",
+      "description": "Performance improvement",
+      "name": "perf"
+    },
+    {
+      "emoji": "🧹",
+      "code": ":broom:",
+      "description": "Chore, maintenance, cleanup",
+      "name": "chore"
+    },
+    {
+      "emoji": "📚",
+      "code": ":books:",
+      "description": "Documentation",
+      "name": "docs"
+    },
+    {
+      "emoji": "♻️",
+      "code": ":recycle:",
+      "description": "Refactor code",
+      "name": "refactor"
+    },
+    {
+      "emoji": "🚨",
+      "code": ":rotating_light:",
+      "description": "Critical hotfix",
+      "name": "hotfix"
+    },
+    {
+      "emoji": "✅",
+      "code": ":white_check_mark:",
+      "description": "Add or update tests",
+      "name": "test"
+    },
+    {
+      "emoji": "🔧",
+      "code": ":wrench:",
+      "description": "Configuration changes",
+      "name": "config"
+    },
+    {
+      "emoji": "🗑️",
+      "code": ":wastebasket:",
+      "description": "Remove code or files",
+      "name": "remove"
+    },
+    {
+      "emoji": "🚀",
+      "code": ":rocket:",
+      "description": "Deploy or release",
+      "name": "deploy"
+    },
+    {
+      "emoji": "💄",
+      "code": ":lipstick:",
+      "description": "Code style/formatting",
+      "name": "style"
+    },
+    {
+      "emoji": "🎨",
+      "code": ":art:",
+      "description": "Improve structure/format",
+      "name": "improve"
+    },
+    {
+      "emoji": "🔒",
+      "code": ":lock:",
+      "description": "Security fix",
+      "name": "security"
+    },
+    {
+      "emoji": "⬆️",
+      "code": ":arrow_up:",
+      "description": "Upgrade dependencies",
+      "name": "upgrade"
+    },
+    {
+      "emoji": "⬇️",
+      "code": ":arrow_down:",
+      "description": "Downgrade dependencies",
+      "name": "downgrade"
+    },
+    {
+      "emoji": "📦",
+      "code": ":package:",
+      "description": "Package/dependency changes",
+      "name": "package"
+    },
+    {
+      "emoji": "🐳",
+      "code": ":whale:",
+      "description": "Docker related",
+      "name": "docker"
+    },
+    {
+      "emoji": "🔀",
+      "code": ":twisted_rightwards_arrows:",
+      "description": "Merge branches",
+      "name": "merge"
+    },
+    {
+      "emoji": "⏪",
+      "code": ":rewind:",
+      "description": "Revert changes",
+      "name": "revert"
+    },
+    {
+      "emoji": "🚧",
+      "code": ":construction:",
+      "description": "Work in progress",
+      "name": "wip"
+    },
+    {
+      "emoji": "💡",
+      "code": ":bulb:",
+      "description": "Add comments",
+      "name": "comment"
+    },
+    {
+      "emoji": "🗃️",
+      "code": ":card_file_box:",
+      "description": "Database changes",
+      "name": "database"
+    },
+    {
+      "emoji": "🤖",
+      "code": ":robot:",
+      "description": "AI/ML related",
+      "name": "ai"
+    },
+    {
+      "emoji": "🔍",
+      "code": ":mag:",
+      "description": "Search/SEO improvements",
+      "name": "search"
+    },
+    {
+      "emoji": "🩹",
+      "code": ":adhesive_bandage:",
+      "description": "Simple fix for non-critical issue",
+      "name": "patch"
+    },
+    {
+      "emoji": "🏗️",
+      "code": ":building_construction:",
+      "description": "Architectural changes",
+      "name": "arch"
+    }
+  ]
+}

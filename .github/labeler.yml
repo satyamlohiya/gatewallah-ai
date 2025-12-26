@@ -1,0 +1,72 @@
+# Automatically label PRs based on changed files
+
+'type: documentation':
+  - changed-files:
+    - any-glob-to-any-file: ['**/*.md', 'docs/**/*']
+
+'type: dependencies':
+  - changed-files:
+    - any-glob-to-any-file: ['pyproject.toml', 'uv.lock', 'requirements*.txt']
+
+'area: api':
+  - changed-files:
+    - any-glob-to-any-file: ['src/api/**/*']
+
+'area: processors':
+  - changed-files:
+    - any-glob-to-any-file: ['src/processors/**/*']
+
+'area: services':
+  - changed-files:
+    - any-glob-to-any-file: ['src/services/**/*']
+
+'area: llm':
+  - changed-files:
+    - any-glob-to-any-file: ['src/services/llm/**/*']
+
+'area: embeddings':
+  - changed-files:
+    - any-glob-to-any-file: ['src/services/embeddings/**/*', 'src/services/vector_store/**/*']
+
+'area: workers':
+  - changed-files:
+    - any-glob-to-any-file: ['src/workers/**/*']
+
+'area: database':
+  - changed-files:
+    - any-glob-to-any-file: ['src/db/**/*']
+
+'area: testing':
+  - changed-files:
+    - any-glob-to-any-file: ['tests/**/*', '**/*_test.py', '**/test_*.py']
+
+'area: config':
+  - changed-files:
+    - any-glob-to-any-file:
+      - '.github/**/*'
+      - '.vscode/**/*'
+      - 'pyproject.toml'
+      - 'src/config.py'
+
+'area: docker':
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'Dockerfile'
+      - 'docker-compose*.yml'
+      - '.dockerignore'
+
+'size: small':
+  - changed-files:
+    - 1-10
+
+'size: medium':
+  - changed-files:
+    - 11-50
+
+'size: large':
+  - changed-files:
+    - 51-100
+
+'size: xl':
+  - changed-files:
+    - 101+

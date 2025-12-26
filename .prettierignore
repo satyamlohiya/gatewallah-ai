@@ -1,0 +1,31 @@
+# Python
+*.py
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Storage
+storage/
+*.db
+
+# IDE
+.idea/
+.vscode/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Docker
+Dockerfile
+
+# Misc
+*.lock
+uv.lock
